@@ -1,0 +1,5 @@
+artifacts/
+tests/
+scripts/
+*.zip
+preview-*.png
