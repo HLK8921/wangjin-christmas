@@ -21,12 +21,3 @@ python -m http.server 4173 --bind 127.0.0.1
 ## 修改祝福
 
 编辑 `index.html` 中的 `wishes` 数组即可。顺序播放，整轮结束后自动回到第一条。
-
-## 验收
-
-```powershell
-node scripts/visual-check.js
-node scripts/flow-check.js
-```
-
-验收覆盖手机、小屏手机和桌面布局，并检查 24 条祝福不重复、第 25 条回到第 1 条、点星与最终页流程。
