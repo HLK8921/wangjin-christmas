@@ -331,7 +331,7 @@
         0 2px 12px rgba(0, 0, 0, 0.96),
         0 0 24px rgba(66, 211, 154, 0.18);
       transform: translateX(-50%);
-      animation: wishFloat 4600ms cubic-bezier(0.22, 0.75, 0.18, 1) both;
+      animation: wishFloat 5600ms cubic-bezier(0.22, 0.75, 0.18, 1) both;
     }
 
     .wish::before {
@@ -769,7 +769,7 @@
 
       const TAU = Math.PI * 2;
       const READY_AT = 24;
-      const WISH_INTERVAL = 4600;
+      const WISH_INTERVAL = 5600;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const canvas = document.getElementById("scene");
@@ -844,6 +844,7 @@
         fireflies: [],
         sparks: [],
         nameTargets: [],
+        namePlate: null,
         layout: null,
         background: null
       };
@@ -947,13 +948,13 @@
           )
         };
 
-        const levels = width < 600 ? 10 : 12;
-        const branchCount = width < 600 ? 7 : 8;
+        const levels = width < 600 ? 11 : 13;
+        const branchCount = width < 600 ? 10 : 12;
 
         for (let level = 0; level < levels; level += 1) {
           const y = 0.055 + (level / (levels - 1)) * 0.875;
           const radius = 0.94 * Math.pow(1 - y, 0.68) * (0.9 + random() * 0.14);
-          const count = branchCount + (y < 0.34 ? 2 : 0);
+          const count = branchCount + (y < 0.38 ? 3 : y < 0.65 ? 1 : 0);
 
           for (let index = 0; index < count; index += 1) {
             const angle = (index / count) * TAU + level * 0.58 + (random() - 0.5) * 0.15;
@@ -1001,8 +1002,8 @@
           }
         }
 
-        for (let index = 0; index < 54; index += 1) {
-          const t = index / 53;
+        for (let index = 0; index < 38; index += 1) {
+          const t = index / 37;
           const y = 0.12 + t * 0.77;
           const angle = t * TAU * 3.25 + 0.55;
           const radius = treeRadiusAt(y) * (0.72 + random() * 0.1);
@@ -1017,7 +1018,7 @@
           });
         }
 
-        const heroHeights = [0.16, 0.23, 0.29, 0.35, 0.41, 0.47, 0.53, 0.59, 0.65, 0.71, 0.77, 0.82];
+        const heroHeights = [0.2, 0.28, 0.35, 0.42, 0.49, 0.56, 0.63, 0.7, 0.76, 0.81];
         heroHeights.forEach((y, index) => {
           const angle = index * 2.37 + 0.72;
           const radius = treeRadiusAt(y) * (0.78 + (index % 3) * 0.035);
@@ -1026,7 +1027,7 @@
             y,
             z: Math.sin(angle) * radius,
             phase: index * 1.31,
-            size: 6.2 + (index % 3) * 1.15,
+            size: 4.4 + (index % 3) * 0.9,
             color: index % 4 === 0 ? "gold" : index % 3 === 0 ? "rose" : index % 2 === 0 ? "ice" : "mint",
             delay: 0.32 + index * 0.035
           });
@@ -1083,7 +1084,7 @@
         off.fillStyle = "#fff";
         off.textAlign = "center";
         off.textBaseline = "middle";
-        off.font = '500 132px "STKaiti", "KaiTi", "Songti SC", serif';
+        off.font = '600 132px "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", serif';
         off.fillText("王锦", offscreen.width / 2, offscreen.height / 2 + 5);
 
         const data = off.getImageData(0, 0, offscreen.width, offscreen.height).data;
@@ -1099,17 +1100,31 @@
 
         const random = mulberry32(7731);
         const picked = [];
-        const targetCount = width < 600 ? 150 : 210;
+        const targetCount = width < 600 ? 130 : 180;
         const step = Math.max(1, Math.floor(candidates.length / targetCount));
         for (let index = 0; index < candidates.length && picked.length < targetCount; index += step) {
           const candidate = candidates[index + Math.floor(random() * step)] || candidates[index];
           picked.push(candidate);
         }
 
-        const displayWidth = Math.min(width * 0.62, 430);
+        const fontSize = width < 600
+          ? clamp(width * 0.13, 42, 54)
+          : clamp(Math.min(width, height) * 0.09, 64, 82);
+        const displayWidth = Math.min(width * 0.8, offscreen.width * (fontSize / 132));
         const displayHeight = displayWidth * (offscreen.height / offscreen.width);
         const left = width * 0.5 - displayWidth * 0.5;
-        const top = height * (width < 600 ? 0.19 : 0.18);
+        const centerY = clamp(
+          starY() - fontSize * 1.35,
+          82 + fontSize * 0.55,
+          height * 0.36
+        );
+        const top = centerY - displayHeight * 0.5;
+
+        state.namePlate = {
+          x: width * 0.5,
+          y: centerY,
+          fontSize
+        };
 
         return picked.map((point, index) => ({
           x: left + (point.x / offscreen.width) * displayWidth,
@@ -1396,7 +1411,7 @@
             spawnBurst(projected.x, projected.y, 2, "mint", 0.45);
           }
         });
-        window.setTimeout(showFinale, reducedMotion ? 200 : 4300);
+        window.setTimeout(showFinale, reducedMotion ? 200 : 5400);
       }
 
       function showFinale() {
@@ -1575,69 +1590,33 @@
           ctx.lineWidth = Math.max(1, layout.treeWidth * 0.007);
           ctx.stroke();
 
-          const groundY = layout.baseY + layout.treeHeight * 0.032;
-          const planterWidth = layout.treeWidth * 0.34;
-          const planterHeight = layout.treeHeight * 0.115;
+          const groundY = layout.baseY + layout.treeHeight * 0.035;
+          const planterWidth = layout.treeWidth * 0.31;
+          const planterHeight = layout.treeHeight * 0.105;
           const planter = ctx.createLinearGradient(
             layout.cx - planterWidth * 0.5,
             groundY,
             layout.cx + planterWidth * 0.5,
             groundY
           );
-          planter.addColorStop(0, "#071d14");
-          planter.addColorStop(0.22, "#174b35");
-          planter.addColorStop(0.52, "#0b291d");
-          planter.addColorStop(0.82, "#133d2c");
-          planter.addColorStop(1, "#06150f");
+          planter.addColorStop(0, "#193028");
+          planter.addColorStop(0.52, "#0a1913");
+          planter.addColorStop(1, "#020806");
           ctx.beginPath();
-          ctx.moveTo(layout.cx - planterWidth * 0.52, groundY);
-          ctx.quadraticCurveTo(
-            layout.cx - planterWidth * 0.44,
-            groundY + planterHeight * 0.2,
-            layout.cx - planterWidth * 0.31,
-            groundY + planterHeight
-          );
+          ctx.moveTo(layout.cx - planterWidth * 0.5, groundY);
+          ctx.lineTo(layout.cx - planterWidth * 0.42, groundY + planterHeight);
           ctx.quadraticCurveTo(
             layout.cx,
-            groundY + planterHeight * 1.08,
-            layout.cx + planterWidth * 0.31,
+            groundY + planterHeight * 1.06,
+            layout.cx + planterWidth * 0.42,
             groundY + planterHeight
           );
-          ctx.quadraticCurveTo(
-            layout.cx + planterWidth * 0.44,
-            groundY + planterHeight * 0.2,
-            layout.cx + planterWidth * 0.52,
-            groundY
-          );
+          ctx.lineTo(layout.cx + planterWidth * 0.5, groundY);
           ctx.closePath();
           ctx.fillStyle = planter;
           ctx.fill();
-          ctx.strokeStyle = "rgba(244, 198, 106, 0.42)";
-          ctx.lineWidth = 1.1;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(layout.cx - planterWidth * 0.5, groundY + planterHeight * 0.08);
-          ctx.quadraticCurveTo(
-            layout.cx,
-            groundY + planterHeight * 0.18,
-            layout.cx + planterWidth * 0.5,
-            groundY + planterHeight * 0.08
-          );
-          ctx.strokeStyle = "rgba(255, 225, 163, 0.34)";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(layout.cx + planterWidth * 0.12, groundY + planterHeight * 0.28);
-          ctx.quadraticCurveTo(
-            layout.cx + planterWidth * 0.23,
-            groundY + planterHeight * 0.55,
-            layout.cx + planterWidth * 0.11,
-            groundY + planterHeight * 0.9
-          );
-          ctx.strokeStyle = "rgba(151, 230, 191, 0.16)";
-          ctx.lineWidth = Math.max(2, planterWidth * 0.035);
+          ctx.strokeStyle = "rgba(244, 198, 106, 0.24)";
+          ctx.lineWidth = 0.9;
           ctx.stroke();
 
           const snow = ctx.createLinearGradient(
@@ -1650,14 +1629,14 @@
           snow.addColorStop(0.52, "rgba(255, 255, 246, 0.78)");
           snow.addColorStop(1, "rgba(164, 223, 198, 0.28)");
           ctx.beginPath();
-          ctx.ellipse(layout.cx, groundY + 1, planterWidth * 0.54, planterHeight * 0.09, 0, 0, TAU);
+          ctx.ellipse(layout.cx, groundY + 1, planterWidth * 0.5, planterHeight * 0.09, 0, 0, TAU);
           ctx.fillStyle = snow;
           ctx.fill();
         }
         ctx.restore();
       }
 
-      function drawTierUnderstory(now, growth) {
+      function drawTierUnderstoryLayered(now, growth) {
         const layout = state.layout;
         const tierCount = width < 600 ? 10 : 12;
         ctx.save();
@@ -1746,6 +1725,70 @@
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
+        }
+        ctx.restore();
+      }
+
+      function drawTierUnderstory(now, growth) {
+        const layout = state.layout;
+        const tierCount = width < 600 ? 9 : 11;
+        ctx.save();
+        for (let level = 0; level < tierCount; level += 1) {
+          const yNorm = 0.09 + (level / (tierCount - 1)) * 0.78;
+          const delay = yNorm * 0.5;
+          if (growth <= delay) {
+            continue;
+          }
+          const reveal = easeOutCubic(clamp((growth - delay) / 0.38, 0, 1));
+          const y = layout.baseY - yNorm * layout.treeHeight;
+          const halfWidth = layout.treeWidth * 0.5 * treeRadiusAt(yNorm) * 1.12 * reveal;
+          const drop = layout.treeHeight * (0.022 + (1 - yNorm) * 0.012);
+          const breathe = Math.sin(now * 0.0005 + level * 1.3) * 0.9;
+
+          const shade = ctx.createLinearGradient(0, y - drop, 0, y + drop * 2.2);
+          shade.addColorStop(0, level % 3 === 0 ? "rgba(8, 70, 42, 0.94)" : "rgba(5, 57, 34, 0.95)");
+          shade.addColorStop(0.62, "rgba(3, 40, 24, 0.97)");
+          shade.addColorStop(1, "rgba(2, 27, 17, 0.98)");
+          ctx.beginPath();
+          ctx.moveTo(layout.cx - halfWidth, y + drop);
+          ctx.quadraticCurveTo(
+            layout.cx - halfWidth * 0.52,
+            y - drop * 0.28,
+            layout.cx,
+            y - layout.treeHeight * 0.012
+          );
+          ctx.quadraticCurveTo(
+            layout.cx + halfWidth * 0.52,
+            y - drop * 0.28,
+            layout.cx + halfWidth,
+            y + drop
+          );
+          for (let tooth = 1; tooth <= 12; tooth += 1) {
+            const x = lerp(layout.cx + halfWidth, layout.cx - halfWidth, tooth / 12);
+            const edge = y + drop + (tooth % 2 === 0 ? 0.35 : 1) * drop * 1.28 + breathe;
+            ctx.lineTo(x, edge);
+          }
+          ctx.closePath();
+          ctx.fillStyle = shade;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(layout.cx - halfWidth * 0.92, y + drop * 0.72);
+          ctx.quadraticCurveTo(
+            layout.cx - halfWidth * 0.48,
+            y - drop * 0.52,
+            layout.cx,
+            y - layout.treeHeight * 0.018
+          );
+          ctx.quadraticCurveTo(
+            layout.cx + halfWidth * 0.5,
+            y - drop * 0.48,
+            layout.cx + halfWidth * 0.94,
+            y + drop * 0.68
+          );
+          ctx.strokeStyle = "rgba(118, 206, 151, 0.15)";
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
         }
         ctx.restore();
       }
@@ -2522,7 +2565,7 @@
           drawTierUnderstory(now, growth);
           sorted
             .filter((branch) => branch.depth < 0)
-            .forEach((branch) => drawBough(branch, now, growth));
+            .forEach((branch) => drawBranch(branch, now, growth));
           drawOrnaments(now, growth, "back");
           drawGarland(now, growth, "back");
           drawHeroOrnaments(now, growth, "back");
@@ -2531,7 +2574,7 @@
 
         sorted
           .filter((branch) => branch.depth >= 0)
-          .forEach((branch) => drawBough(branch, now, growth));
+          .forEach((branch) => drawBranch(branch, now, growth));
         drawOrnaments(now, growth, "front");
         drawGarland(now, growth, "front");
         drawHeroOrnaments(now, growth, "front");
@@ -2851,13 +2894,16 @@
       }
 
       function drawNameConstellation(now) {
-        if (!state.starLit || state.nameTargets.length === 0) {
+        if (!state.starLit || state.nameTargets.length === 0 || !state.namePlate) {
           return;
         }
         const start = state.starLitTime + 700;
         const progress = easeInOutCubic(clamp((now - start) / 2100, 0, 1));
         const originX = state.layout.cx;
         const originY = starY();
+        const plate = state.namePlate;
+        const textReveal = easeOutCubic(clamp((progress - 0.08) / 0.72, 0, 1));
+        const textPulse = 0.5 + 0.5 * Math.sin(now * 0.0022);
 
         ctx.save();
         ctx.globalCompositeOperation = "screen";
@@ -2879,6 +2925,43 @@
             ctx.fill();
           }
         });
+        ctx.restore();
+
+        if (textReveal <= 0) {
+          return;
+        }
+
+        const fontSize = plate.fontSize;
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `600 ${fontSize}px "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", serif`;
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = Math.max(5, fontSize * 0.085);
+        ctx.strokeStyle = `rgba(2, 12, 8, ${0.86 * textReveal})`;
+        ctx.strokeText("王锦", plate.x, plate.y);
+
+        ctx.globalCompositeOperation = "screen";
+        const textFill = ctx.createLinearGradient(
+          plate.x,
+          plate.y - fontSize * 0.58,
+          plate.x,
+          plate.y + fontSize * 0.58
+        );
+        textFill.addColorStop(0, `rgba(247, 255, 250, ${0.98 * textReveal})`);
+        textFill.addColorStop(0.48, `rgba(255, 239, 184, ${0.98 * textReveal})`);
+        textFill.addColorStop(1, `rgba(171, 247, 210, ${0.94 * textReveal})`);
+        ctx.fillStyle = textFill;
+        ctx.shadowColor = `rgba(113, 255, 189, ${0.58 + textPulse * 0.22})`;
+        ctx.shadowBlur = 18 + textPulse * 12;
+        ctx.fillText("王锦", plate.x, plate.y);
+        ctx.shadowColor = `rgba(255, 218, 128, ${0.62 + textPulse * 0.2})`;
+        ctx.shadowBlur = 7 + textPulse * 5;
+        ctx.lineWidth = Math.max(0.8, fontSize * 0.018);
+        ctx.strokeStyle = `rgba(255, 232, 164, ${0.7 * textReveal})`;
+        ctx.strokeText("王锦", plate.x, plate.y);
         ctx.restore();
       }
 
