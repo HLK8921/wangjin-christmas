@@ -331,7 +331,7 @@
         0 2px 12px rgba(0, 0, 0, 0.96),
         0 0 24px rgba(66, 211, 154, 0.18);
       transform: translateX(-50%);
-      animation: wishFloat 4200ms cubic-bezier(0.22, 0.75, 0.18, 1) both;
+      animation: wishFloat 4600ms cubic-bezier(0.22, 0.75, 0.18, 1) both;
     }
 
     .wish::before {
@@ -738,7 +738,7 @@
       <div class="finale-copy">
         <div class="micro">DEC 25 / FOR WANG JIN</div>
         <h2 id="finaleTitle">王锦，会越来越好</h2>
-        <p>把这句话放在这里，等以后回来核对。<br>不是今晚说说而已。</p>
+        <p>不是把话说得漂亮。是希望你以后少一点硬扛，多一点被认真接住；想去的方向，慢慢走也算数。<br>这棵树留在这里，等你带回新的故事。</p>
         <div class="final-actions">
           <button class="text-button primary" id="shareBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -768,7 +768,7 @@
       "use strict";
 
       const TAU = Math.PI * 2;
-      const READY_AT = 7;
+      const READY_AT = 24;
       const WISH_INTERVAL = 4600;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -788,29 +788,29 @@
 
       const wishes = [
         "王锦，今晚先别赶路。树上的灯替你亮着，你只要抬头。",
-        "如果最近很累，就把今天过小一点：洗个热水澡，睡个整觉，明天再说。",
-        "你不用一直做那个懂事的人。偶尔把“我不想”说出口，也是在照顾自己。",
+        "如果最近连叹气都下意识压低声音，今晚就把手机放远一点，先睡个整觉。",
+        "你不用一直做那个会照顾场面的人。偶尔说一句“我今天不想”，不会让你变差。",
         "有些答案来得慢，不代表你走错了。再给自己一点时间，别急着否定。",
-        "希望你赚到钱，也赚回自己的时间。不是所有忙，都值得你拿生活去换。",
-        "遇到喜欢的事，先别问有没有用。喜欢本身，就能把人从疲惫里捞出来。",
+        "希望你赚到的钱，能换成真正属于自己的时间，而不是更长的加班清单。",
+        "遇到喜欢的事，先别急着问值不值得。能让眼睛重新亮起来，本身就值得。",
         "你笑起来比树上任何一盏灯都亮。这不是客套，是这棵树说的。",
         "希望你的努力被看见；没人看见的时候，你也别站到对面去责怪自己。",
-        "世界可以很热闹，你也可以偶尔躲起来。安静不是掉队，是在充电。",
+        "世界可以很热闹，你也可以暂时躲起来。安静不是掉队，是在把自己慢慢充满。",
         "别人走得快，不等于你慢。你有自己的季节，花期不用跟谁对齐。",
-        "认真生活的人，会收到生活笨拙但确定的回信。再等等，它在路上。",
-        "希望你身边有能好好说话的人。难过时不用解释半天，对方就能听懂。",
-        "你可以勇敢，也可以害怕。真正的勇敢，不是从不发抖，是发抖了还往前走。",
+        "认真生活的人，会收到生活笨拙但确定的回信。别因为来得慢，就以为它忘了你。",
+        "希望你身边有能好好说话的人。难过时不用解释半天，对方就能听懂你卡在哪一句。",
+        "你可以勇敢，也可以害怕。真正的勇敢，不是从不发抖，是发抖了还愿意往前走一步。",
         "别总把“没事”挂在嘴边。有人愿意接住你的时候，可以稍微诚实一点。",
-        "这棵树不催你长大。你可以保留一点幼稚，一点任性，一点不肯将就。",
+        "这棵树不催你长大。你可以保留一点幼稚、一点任性，还有一点不肯将就。",
         "希望你有拒绝的底气，也有重新选择的勇气。路不是走错一次就作废。",
-        "如果今天没有发生好事，那就早点睡。把好运留给明天，也算一种安排。",
-        "你值得被认真回应，而不是只在需要你的时候才被想起。",
+        "如果今天实在没有发生好事，那就早点睡。把运气留给明天，也算一种安排。",
+        "你值得被认真回应，而不是只在别人需要你的时候，才被想起。",
         "希望你的柔软有边界，善良有锋芒。对世界温柔之前，先别亏待自己。",
         "以后回头看，希望你记得的不是熬过了多少，而是你一直没把自己弄丢。",
-        "偶尔停下来，不是落后。你只是需要看清楚，下一段路想往哪里走。",
-        "希望你身边的好消息，不用等太久。最好一件接一件，来得理直气壮。",
-        "如果生活偶尔粗糙，就对自己精细一点：吃好一点，穿暖一点，别硬扛。",
-        "王锦，这一年的辛苦到这里就好。新的一年，把日子过成自己喜欢的样子。"
+        "偶尔停下来，不是落后。你只是需要看清，下一段路究竟想和谁一起走。",
+        "希望你的好消息不用等太久。最好一件接一件，来得理直气壮。",
+        "如果生活偶尔粗糙，就对自己精细一点：吃好一点，穿暖一点，别什么都硬扛。",
+        "王锦，这一年的辛苦到这里就好。以后不必样样圆满，但要一天比一天更像你自己。"
       ];
 
       const state = {
@@ -823,6 +823,8 @@
         currentWishIndex: 0,
         currentWishStart: 0,
         currentWishVisible: false,
+        wishTimer: 0,
+        nextWishAt: 0,
         starReady: false,
         starLit: false,
         starLitTime: 0,
@@ -836,6 +838,8 @@
         branches: [],
         needles: [],
         ornaments: [],
+        garlandLights: [],
+        heroOrnaments: [],
         leader: null,
         fireflies: [],
         sparks: [],
@@ -931,6 +935,8 @@
         state.branches = [];
         state.needles = [];
         state.ornaments = [];
+        state.garlandLights = [];
+        state.heroOrnaments = [];
         state.fireflies = [];
         state.leader = {
           points: quadraticPoints(
@@ -941,13 +947,13 @@
           )
         };
 
-        const levels = width < 600 ? 11 : 13;
-        const branchCount = width < 600 ? 10 : 12;
+        const levels = width < 600 ? 10 : 12;
+        const branchCount = width < 600 ? 7 : 8;
 
         for (let level = 0; level < levels; level += 1) {
           const y = 0.055 + (level / (levels - 1)) * 0.875;
           const radius = 0.94 * Math.pow(1 - y, 0.68) * (0.9 + random() * 0.14);
-          const count = branchCount + (y < 0.38 ? 3 : y < 0.65 ? 1 : 0);
+          const count = branchCount + (y < 0.34 ? 2 : 0);
 
           for (let index = 0; index < count; index += 1) {
             const angle = (index / count) * TAU + level * 0.58 + (random() - 0.5) * 0.15;
@@ -987,13 +993,44 @@
                 y: end.y - 0.012,
                 z: end.z,
                 phase: random() * TAU,
-                size: 1.9 + random() * 2.7,
+                size: 2.4 + random() * 2.8,
                 color: random() > 0.66 ? "gold" : random() > 0.38 ? "mint" : "silver",
                 delay: branch.delay + 0.12
               });
             }
           }
         }
+
+        for (let index = 0; index < 54; index += 1) {
+          const t = index / 53;
+          const y = 0.12 + t * 0.77;
+          const angle = t * TAU * 3.25 + 0.55;
+          const radius = treeRadiusAt(y) * (0.72 + random() * 0.1);
+          state.garlandLights.push({
+            x: Math.cos(angle) * radius,
+            y,
+            z: Math.sin(angle) * radius,
+            phase: random() * TAU,
+            size: 1.45 + random() * 1.35,
+            color: random() > 0.72 ? "ice" : random() > 0.42 ? "gold" : "mint",
+            delay: y * 0.52 + random() * 0.05
+          });
+        }
+
+        const heroHeights = [0.16, 0.23, 0.29, 0.35, 0.41, 0.47, 0.53, 0.59, 0.65, 0.71, 0.77, 0.82];
+        heroHeights.forEach((y, index) => {
+          const angle = index * 2.37 + 0.72;
+          const radius = treeRadiusAt(y) * (0.78 + (index % 3) * 0.035);
+          state.heroOrnaments.push({
+            x: Math.cos(angle) * radius,
+            y,
+            z: Math.sin(angle) * radius,
+            phase: index * 1.31,
+            size: 6.2 + (index % 3) * 1.15,
+            color: index % 4 === 0 ? "gold" : index % 3 === 0 ? "rose" : index % 2 === 0 ? "ice" : "mint",
+            delay: 0.32 + index * 0.035
+          });
+        });
 
         for (let index = 0; index < 42; index += 1) {
           state.fireflies.push({
@@ -1241,14 +1278,22 @@
         });
       }
 
+      function armWishTimer(delay = WISH_INTERVAL) {
+        window.clearTimeout(state.wishTimer);
+        state.nextWishAt = performance.now() + Math.max(0, delay);
+        state.wishTimer = window.setTimeout(() => {
+          if (state.started && !state.finaleShown && !state.starLit) {
+            revealWish(false);
+          }
+        }, Math.max(0, delay));
+      }
+
       function revealWish(force = false) {
-        if (!state.started || state.finaleShown) {
+        if (!state.started || state.finaleShown || state.starLit) {
           return;
         }
         const now = performance.now();
-        if (!force && now - state.lastWishTime < 900) {
-          return;
-        }
+        window.clearTimeout(state.wishTimer);
         state.lastWishTime = now;
 
         const wishIndex = state.wishIndex % wishes.length;
@@ -1274,7 +1319,7 @@
             state.currentWishVisible = false;
           }
           element.remove();
-        }, WISH_INTERVAL - 250);
+        }, WISH_INTERVAL - 20);
 
         state.wishIndex += 1;
         updateGauge();
@@ -1284,6 +1329,8 @@
           starBtn.classList.add("is-visible");
           spawnBurst(state.layout.cx, starY(), 20, "gold", 1.2);
         }
+
+        armWishTimer();
       }
 
       function starY() {
@@ -1323,11 +1370,6 @@
           intro.classList.add("is-hidden");
           revealWish(true);
         }, reducedMotion ? 40 : 820);
-        window.setInterval(() => {
-          if (state.started && !state.finaleShown) {
-            revealWish(false);
-          }
-        }, WISH_INTERVAL);
       }
 
       function triggerFinale() {
@@ -1336,6 +1378,8 @@
         }
         state.starLit = true;
         state.starLitTime = performance.now();
+        window.clearTimeout(state.wishTimer);
+        state.nextWishAt = 0;
         starBtn.classList.remove("is-visible");
         music.chime();
         if (navigator.vibrate) {
@@ -1360,6 +1404,8 @@
           return;
         }
         state.finaleShown = true;
+        window.clearTimeout(state.wishTimer);
+        state.nextWishAt = 0;
         document.querySelector(".top-actions").classList.add("is-hidden");
         wishGauge.classList.add("is-hidden");
         wishLayer.replaceChildren();
@@ -1529,38 +1575,69 @@
           ctx.lineWidth = Math.max(1, layout.treeWidth * 0.007);
           ctx.stroke();
 
-          const groundY = layout.baseY + layout.treeHeight * 0.035;
-          const planterWidth = layout.treeWidth * 0.31;
-          const planterHeight = layout.treeHeight * 0.105;
-          const planter = ctx.createLinearGradient(0, groundY, 0, groundY + planterHeight);
-          planter.addColorStop(0, "#193028");
-          planter.addColorStop(0.45, "#0a1913");
-          planter.addColorStop(1, "#020806");
+          const groundY = layout.baseY + layout.treeHeight * 0.032;
+          const planterWidth = layout.treeWidth * 0.34;
+          const planterHeight = layout.treeHeight * 0.115;
+          const planter = ctx.createLinearGradient(
+            layout.cx - planterWidth * 0.5,
+            groundY,
+            layout.cx + planterWidth * 0.5,
+            groundY
+          );
+          planter.addColorStop(0, "#071d14");
+          planter.addColorStop(0.22, "#174b35");
+          planter.addColorStop(0.52, "#0b291d");
+          planter.addColorStop(0.82, "#133d2c");
+          planter.addColorStop(1, "#06150f");
           ctx.beginPath();
-          ctx.moveTo(layout.cx - planterWidth * 0.5, groundY);
+          ctx.moveTo(layout.cx - planterWidth * 0.52, groundY);
           ctx.quadraticCurveTo(
-            layout.cx - planterWidth * 0.38,
-            groundY + planterHeight * 0.18,
-            layout.cx - planterWidth * 0.32,
+            layout.cx - planterWidth * 0.44,
+            groundY + planterHeight * 0.2,
+            layout.cx - planterWidth * 0.31,
             groundY + planterHeight
           );
           ctx.quadraticCurveTo(
             layout.cx,
-            groundY + planterHeight * 1.12,
-            layout.cx + planterWidth * 0.32,
+            groundY + planterHeight * 1.08,
+            layout.cx + planterWidth * 0.31,
             groundY + planterHeight
           );
           ctx.quadraticCurveTo(
-            layout.cx + planterWidth * 0.38,
-            groundY + planterHeight * 0.18,
-            layout.cx + planterWidth * 0.5,
+            layout.cx + planterWidth * 0.44,
+            groundY + planterHeight * 0.2,
+            layout.cx + planterWidth * 0.52,
             groundY
           );
           ctx.closePath();
           ctx.fillStyle = planter;
           ctx.fill();
-          ctx.strokeStyle = "rgba(213, 173, 105, 0.22)";
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = "rgba(244, 198, 106, 0.42)";
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(layout.cx - planterWidth * 0.5, groundY + planterHeight * 0.08);
+          ctx.quadraticCurveTo(
+            layout.cx,
+            groundY + planterHeight * 0.18,
+            layout.cx + planterWidth * 0.5,
+            groundY + planterHeight * 0.08
+          );
+          ctx.strokeStyle = "rgba(255, 225, 163, 0.34)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(layout.cx + planterWidth * 0.12, groundY + planterHeight * 0.28);
+          ctx.quadraticCurveTo(
+            layout.cx + planterWidth * 0.23,
+            groundY + planterHeight * 0.55,
+            layout.cx + planterWidth * 0.11,
+            groundY + planterHeight * 0.9
+          );
+          ctx.strokeStyle = "rgba(151, 230, 191, 0.16)";
+          ctx.lineWidth = Math.max(2, planterWidth * 0.035);
           ctx.stroke();
 
           const snow = ctx.createLinearGradient(
@@ -1573,7 +1650,7 @@
           snow.addColorStop(0.52, "rgba(255, 255, 246, 0.78)");
           snow.addColorStop(1, "rgba(164, 223, 198, 0.28)");
           ctx.beginPath();
-          ctx.ellipse(layout.cx, groundY + 1, planterWidth * 0.56, planterHeight * 0.1, 0, 0, TAU);
+          ctx.ellipse(layout.cx, groundY + 1, planterWidth * 0.54, planterHeight * 0.09, 0, 0, TAU);
           ctx.fillStyle = snow;
           ctx.fill();
         }
@@ -1582,64 +1659,282 @@
 
       function drawTierUnderstory(now, growth) {
         const layout = state.layout;
-        const tierCount = width < 600 ? 9 : 11;
+        const tierCount = width < 600 ? 10 : 12;
         ctx.save();
         for (let level = 0; level < tierCount; level += 1) {
-          const yNorm = 0.09 + (level / (tierCount - 1)) * 0.78;
-          const delay = yNorm * 0.5;
+          const yNorm = 0.08 + (level / (tierCount - 1)) * 0.81;
+          const delay = yNorm * 0.44;
           if (growth <= delay) {
             continue;
           }
-          const reveal = easeOutCubic(clamp((growth - delay) / 0.38, 0, 1));
+          const reveal = easeOutCubic(clamp((growth - delay) / 0.34, 0, 1));
           const y = layout.baseY - yNorm * layout.treeHeight;
-          const halfWidth = layout.treeWidth * 0.5 * treeRadiusAt(yNorm) * 1.12 * reveal;
-          const drop = layout.treeHeight * (0.022 + (1 - yNorm) * 0.012);
-          const breathe = Math.sin(now * 0.0005 + level * 1.3) * 0.9;
+          const halfWidth = layout.treeWidth * 0.51 * treeRadiusAt(yNorm) * (1.08 + (level % 3) * 0.035) * reveal;
+          const drop = layout.treeHeight * (0.018 + (1 - yNorm) * 0.015);
+          const breathe = Math.sin(now * 0.00048 + level * 1.17) * 0.55;
+          const shade = ctx.createLinearGradient(0, y - drop * 0.6, 0, y + drop * 2.25);
+          shade.addColorStop(0, level % 3 === 0 ? "rgba(12, 82, 48, 0.95)" : "rgba(7, 64, 38, 0.96)");
+          shade.addColorStop(0.48, "rgba(4, 47, 28, 0.97)");
+          shade.addColorStop(1, "rgba(1, 26, 15, 0.99)");
 
-          const shade = ctx.createLinearGradient(0, y - drop, 0, y + drop * 2.2);
-          shade.addColorStop(0, level % 3 === 0 ? "rgba(8, 70, 42, 0.94)" : "rgba(5, 57, 34, 0.95)");
-          shade.addColorStop(0.62, "rgba(3, 40, 24, 0.97)");
-          shade.addColorStop(1, "rgba(2, 27, 17, 0.98)");
           ctx.beginPath();
-          ctx.moveTo(layout.cx - halfWidth, y + drop);
-          ctx.quadraticCurveTo(
-            layout.cx - halfWidth * 0.52,
-            y - drop * 0.28,
-            layout.cx,
-            y - layout.treeHeight * 0.012
+          ctx.moveTo(layout.cx, y - layout.treeHeight * 0.013);
+          ctx.bezierCurveTo(
+            layout.cx - halfWidth * 0.34,
+            y - drop * 0.26,
+            layout.cx - halfWidth * 0.84,
+            y + drop * 0.1,
+            layout.cx - halfWidth,
+            y + drop * 0.76
           );
-          ctx.quadraticCurveTo(
-            layout.cx + halfWidth * 0.52,
-            y - drop * 0.28,
-            layout.cx + halfWidth,
-            y + drop
-          );
-          for (let tooth = 1; tooth <= 12; tooth += 1) {
-            const x = lerp(layout.cx + halfWidth, layout.cx - halfWidth, tooth / 12);
-            const edge = y + drop + (tooth % 2 === 0 ? 0.35 : 1) * drop * 1.28 + breathe;
-            ctx.lineTo(x, edge);
+          const teeth = width < 600 ? 10 : 14;
+          for (let tooth = 1; tooth <= teeth; tooth += 1) {
+            const x = lerp(layout.cx - halfWidth, layout.cx + halfWidth, tooth / teeth);
+            const edge = y + drop * (tooth % 2 === 0 ? 1.1 : 1.55) + breathe;
+            ctx.quadraticCurveTo(
+              lerp(layout.cx - halfWidth, layout.cx + halfWidth, (tooth - 0.5) / teeth),
+              y + drop * (tooth % 2 === 0 ? 1.62 : 1.18),
+              x,
+              edge
+            );
           }
+          ctx.bezierCurveTo(
+            layout.cx + halfWidth * 0.84,
+            y + drop * 0.1,
+            layout.cx + halfWidth * 0.34,
+            y - drop * 0.26,
+            layout.cx,
+            y - layout.treeHeight * 0.013
+          );
           ctx.closePath();
           ctx.fillStyle = shade;
           ctx.fill();
 
           ctx.beginPath();
-          ctx.moveTo(layout.cx - halfWidth * 0.92, y + drop * 0.72);
+          ctx.moveTo(layout.cx - halfWidth * 0.86, y + drop * 0.48);
           ctx.quadraticCurveTo(
-            layout.cx - halfWidth * 0.48,
-            y - drop * 0.52,
+            layout.cx - halfWidth * 0.42,
+            y - drop * 0.54,
             layout.cx,
-            y - layout.treeHeight * 0.018
+            y - layout.treeHeight * 0.019
           );
           ctx.quadraticCurveTo(
-            layout.cx + halfWidth * 0.5,
+            layout.cx + halfWidth * 0.42,
             y - drop * 0.48,
-            layout.cx + halfWidth * 0.94,
-            y + drop * 0.68
+            layout.cx + halfWidth * 0.86,
+            y + drop * 0.46
           );
-          ctx.strokeStyle = "rgba(118, 206, 151, 0.15)";
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = level % 2 === 0
+            ? "rgba(106, 219, 153, 0.2)"
+            : "rgba(177, 241, 209, 0.15)";
+          ctx.lineWidth = 1;
           ctx.stroke();
+
+          for (let accent = 0; accent < 3; accent += 1) {
+            const direction = accent % 2 === 0 ? -1 : 1;
+            const rootX = layout.cx + direction * halfWidth * (0.18 + accent * 0.2);
+            const rootY = y + drop * (0.2 + accent * 0.12);
+            ctx.beginPath();
+            ctx.moveTo(rootX, rootY);
+            ctx.quadraticCurveTo(
+              rootX + direction * halfWidth * 0.18,
+              rootY - drop * 0.5,
+              rootX + direction * halfWidth * (0.36 + accent * 0.04),
+              rootY - drop * 0.22
+            );
+            ctx.strokeStyle = "rgba(218, 255, 235, 0.13)";
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawNeedleSpray(rootX, rootY, angle, length, width, fill, edge) {
+        const tipX = rootX + Math.cos(angle) * length;
+        const tipY = rootY + Math.sin(angle) * length;
+        const nx = -Math.sin(angle);
+        const ny = Math.cos(angle);
+        ctx.beginPath();
+        ctx.moveTo(rootX + nx * width * 0.18, rootY + ny * width * 0.18);
+        ctx.quadraticCurveTo(
+          rootX + Math.cos(angle) * length * 0.54 + nx * width,
+          rootY + Math.sin(angle) * length * 0.54 + ny * width,
+          tipX,
+          tipY
+        );
+        ctx.quadraticCurveTo(
+          rootX + Math.cos(angle) * length * 0.48 - nx * width * 0.72,
+          rootY + Math.sin(angle) * length * 0.48 - ny * width * 0.72,
+          rootX - nx * width * 0.2,
+          rootY - ny * width * 0.2
+        );
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.strokeStyle = edge;
+        ctx.lineWidth = 0.55;
+        ctx.stroke();
+      }
+
+      function drawBough(branch, now, growth) {
+        if (growth <= branch.delay) {
+          return;
+        }
+        const layout = state.layout;
+        const localProgress = easeOutCubic(clamp((growth - branch.delay) / 0.44, 0, 1));
+        const maxIndex = Math.max(3, Math.ceil(localProgress * branch.points.length));
+        const float = Math.sin(now * 0.00076 + branch.phase) * 0.18;
+        const points = branch.points.slice(0, maxIndex).map((point, index) => {
+          const projected = projectPoint(point);
+          return {
+            x: projected.x + Math.sin(now * 0.00058 + branch.phase + index * 0.2) * float,
+            y: projected.y
+          };
+        });
+        const back = branch.depth < -0.04;
+        const depthLight = clamp((branch.depth + 1.1) / 2.2, 0, 1);
+        const baseWidth = Math.max(
+          2.4,
+          layout.treeWidth * 0.026 * branch.widthScale * (0.78 + (1 - branch.height) * 0.54)
+        );
+        const upper = [];
+        const lower = [];
+
+        points.forEach((point, index) => {
+          const previous = points[Math.max(0, index - 1)];
+          const next = points[Math.min(points.length - 1, index + 1)];
+          const dx = next.x - previous.x;
+          const dy = next.y - previous.y;
+          const length = Math.hypot(dx, dy) || 1;
+          const nx = -dy / length;
+          const ny = dx / length;
+          const t = index / Math.max(1, points.length - 1);
+          const taper = 0.16 + Math.pow(1 - t, 0.78) * 1.12;
+          const comb = 1 + Math.sin(branch.phase + index * 1.34) * 0.055;
+          const widthHere = baseWidth * taper * comb;
+          upper.push({
+            x: point.x + nx * widthHere,
+            y: point.y + ny * widthHere
+          });
+          lower.push({
+            x: point.x - nx * widthHere * 0.72,
+            y: point.y - ny * widthHere * 0.72
+          });
+        });
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        upper.forEach((point, index) => {
+          if (index === 0) {
+            ctx.moveTo(point.x, point.y);
+          } else {
+            ctx.lineTo(point.x, point.y);
+          }
+        });
+        for (let index = lower.length - 1; index >= 0; index -= 1) {
+          ctx.lineTo(lower[index].x, lower[index].y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = back
+          ? "rgba(3, 43, 25, 0.88)"
+          : depthLight > 0.58
+            ? "rgba(11, 91, 53, 0.96)"
+            : "rgba(7, 70, 41, 0.96)";
+        ctx.fill();
+
+        if (!back) {
+          ctx.beginPath();
+          upper.forEach((point, index) => {
+            if (index === 0) {
+              ctx.moveTo(point.x, point.y);
+            } else {
+              ctx.lineTo(point.x, point.y);
+            }
+          });
+          for (let index = points.length - 1; index >= 0; index -= 1) {
+            ctx.lineTo(points[index].x, points[index].y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = depthLight > 0.58
+            ? "rgba(24, 128, 73, 0.86)"
+            : "rgba(16, 103, 60, 0.84)";
+          ctx.fill();
+        }
+
+        const sprayCount = Math.min(5, Math.max(2, Math.floor(points.length / 4)));
+        for (let spray = 0; spray < sprayCount; spray += 1) {
+          const index = Math.min(
+            points.length - 2,
+            Math.max(1, Math.round(3 + spray * ((points.length - 5) / Math.max(1, sprayCount - 1))))
+          );
+          const point = points[index];
+          const previous = points[Math.max(0, index - 1)];
+          const next = points[Math.min(points.length - 1, index + 1)];
+          const tangent = Math.atan2(next.y - previous.y, next.x - previous.x);
+          const t = index / Math.max(1, points.length - 1);
+          const side = spray % 2 === 0 ? -1 : 1;
+          const length = baseWidth * (1.4 + t * 1.2);
+          const rootX = point.x + Math.cos(tangent + side * Math.PI / 2) * baseWidth * 0.22;
+          const rootY = point.y + Math.sin(tangent + side * Math.PI / 2) * baseWidth * 0.22;
+          drawNeedleSpray(
+            rootX,
+            rootY,
+            tangent + side * (0.36 + spray * 0.025),
+            length,
+            baseWidth * (back ? 0.45 : 0.58),
+            back
+              ? "rgba(4, 55, 31, 0.82)"
+              : depthLight > 0.58
+                ? "rgba(20, 120, 69, 0.91)"
+                : "rgba(12, 95, 55, 0.9)",
+            back ? "rgba(44, 124, 77, 0.08)" : "rgba(150, 230, 181, 0.13)"
+          );
+        }
+
+        ctx.beginPath();
+        upper.forEach((point, index) => {
+          if (index === 0) {
+            ctx.moveTo(point.x, point.y);
+          } else {
+            ctx.lineTo(point.x, point.y);
+          }
+        });
+        ctx.strokeStyle = back
+          ? "rgba(71, 145, 95, 0.12)"
+          : `rgba(183, 241, 206, ${0.15 + depthLight * 0.2})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        if (branch.snow && !back && points.length > 5) {
+          const start = Math.max(2, Math.floor(points.length * 0.2));
+          const end = Math.max(start + 1, Math.floor(points.length * 0.74));
+          ctx.beginPath();
+          for (let index = start; index < end; index += 1) {
+            const point = upper[index];
+            if (index === start) {
+              ctx.moveTo(point.x, point.y - 0.35);
+            } else {
+              ctx.lineTo(point.x, point.y - 0.35);
+            }
+          }
+          ctx.strokeStyle = "rgba(235, 253, 244, 0.48)";
+          ctx.lineWidth = 1.3;
+          ctx.shadowColor = "rgba(209, 250, 229, 0.38)";
+          ctx.shadowBlur = 3;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+
+        if (localProgress > 0.93) {
+          const tip = points[points.length - 1];
+          const pulse = 0.45 + 0.55 * Math.sin(now * 0.0017 + branch.phase);
+          ctx.fillStyle = `rgba(204, 255, 228, ${0.12 + pulse * 0.18})`;
+          ctx.beginPath();
+          ctx.arc(tip.x, tip.y, back ? 0.5 : 0.85, 0, TAU);
+          ctx.fill();
         }
         ctx.restore();
       }
@@ -2041,6 +2336,157 @@
           });
       }
 
+      function ornamentColor(kind, alpha) {
+        if (kind === "gold") {
+          return `rgba(255, 216, 132, ${alpha})`;
+        }
+        if (kind === "rose") {
+          return `rgba(255, 181, 162, ${alpha})`;
+        }
+        if (kind === "ice") {
+          return `rgba(205, 246, 255, ${alpha})`;
+        }
+        return `rgba(126, 244, 187, ${alpha})`;
+      }
+
+      function drawGarland(now, growth, phase) {
+        const lights = state.garlandLights;
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        ctx.lineCap = "round";
+
+        for (let index = 1; index < lights.length; index += 1) {
+          const previous = lights[index - 1];
+          const current = lights[index];
+          const averageDepth = (previous.z + current.z) * 0.5;
+          if ((phase === "front") !== (averageDepth >= 0) || growth <= current.delay) {
+            continue;
+          }
+          const p0 = projectPoint(previous);
+          const p1 = projectPoint(current);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = phase === "front"
+            ? "rgba(255, 214, 132, 0.34)"
+            : "rgba(189, 166, 101, 0.13)";
+          ctx.lineWidth = phase === "front" ? 0.9 : 0.55;
+          ctx.stroke();
+        }
+
+        lights
+          .filter((light) => phase === "front" ? light.z >= 0 : light.z < 0)
+          .sort((a, b) => a.z - b.z)
+          .forEach((light) => {
+            if (growth <= light.delay) {
+              return;
+            }
+            const point = projectPoint(light);
+            const depth = clamp((light.z + 1) / 2, 0, 1);
+            const pulse = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.0022 + light.phase));
+            const radius = light.size * (0.62 + depth * 0.64) * (0.9 + pulse * 0.18);
+            const color = ornamentColor(light.color, 0.55 + depth * 0.38);
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 6 + depth * 8 + pulse * 4;
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, radius, 0, TAU);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = `rgba(255, 255, 239, ${0.42 + pulse * 0.3})`;
+            ctx.beginPath();
+            ctx.arc(point.x - radius * 0.28, point.y - radius * 0.3, radius * 0.28, 0, TAU);
+            ctx.fill();
+          });
+        ctx.restore();
+      }
+
+      function drawHeroOrnaments(now, growth, phase) {
+        state.heroOrnaments
+          .filter((ornament) => phase === "front" ? ornament.z >= 0 : ornament.z < 0)
+          .sort((a, b) => a.z - b.z)
+          .forEach((ornament) => {
+            if (growth <= ornament.delay) {
+              return;
+            }
+            const point = projectPoint(ornament);
+            const depth = clamp((ornament.z + 1) / 2, 0, 1);
+            const pulse = 0.72 + 0.28 * Math.sin(now * 0.0016 + ornament.phase);
+            const radius = ornament.size * (0.7 + depth * 0.5);
+            const color = ornamentColor(ornament.color, 0.7 + depth * 0.26);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(point.x, point.y - radius * 3.3);
+            ctx.lineTo(point.x, point.y - radius * 0.9);
+            ctx.strokeStyle = "rgba(218, 190, 128, 0.4)";
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(236, 192, 104, 0.82)";
+            ctx.beginPath();
+            ctx.ellipse(point.x, point.y - radius * 0.92, radius * 0.28, radius * 0.16, 0, 0, TAU);
+            ctx.fill();
+
+            if (radius > 5.2) {
+              ctx.strokeStyle = "rgba(255, 229, 167, 0.56)";
+              ctx.lineWidth = Math.max(0.7, radius * 0.1);
+              ctx.beginPath();
+              ctx.moveTo(point.x, point.y - radius * 1.08);
+              ctx.bezierCurveTo(
+                point.x - radius * 0.28,
+                point.y - radius * 1.46,
+                point.x - radius * 0.72,
+                point.y - radius * 1.1,
+                point.x - radius * 0.08,
+                point.y - radius * 0.96
+              );
+              ctx.moveTo(point.x, point.y - radius * 1.08);
+              ctx.bezierCurveTo(
+                point.x + radius * 0.28,
+                point.y - radius * 1.46,
+                point.x + radius * 0.72,
+                point.y - radius * 1.1,
+                point.x + radius * 0.08,
+                point.y - radius * 0.96
+              );
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 10 + depth * 12;
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, radius * pulse, 0, TAU);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            const glass = ctx.createRadialGradient(
+              point.x - radius * 0.42,
+              point.y - radius * 0.48,
+              radius * 0.06,
+              point.x,
+              point.y,
+              radius
+            );
+            glass.addColorStop(0, "rgba(255, 255, 248, 0.94)");
+            glass.addColorStop(0.2, ornamentColor(ornament.color, 0.76));
+            glass.addColorStop(0.72, ornamentColor(ornament.color, 0.46));
+            glass.addColorStop(1, "rgba(0, 18, 11, 0.7)");
+            ctx.fillStyle = glass;
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, radius * 0.9 * pulse, 0, TAU);
+            ctx.fill();
+
+            ctx.strokeStyle = "rgba(255, 238, 196, 0.48)";
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, radius * 0.9 * pulse, Math.PI * 1.04, Math.PI * 1.68);
+            ctx.stroke();
+            ctx.restore();
+          });
+      }
+
       function drawFireflies(now, growth) {
         if (growth <= 0.62) {
           return;
@@ -2076,15 +2522,19 @@
           drawTierUnderstory(now, growth);
           sorted
             .filter((branch) => branch.depth < 0)
-            .forEach((branch) => drawBranch(branch, now, growth));
+            .forEach((branch) => drawBough(branch, now, growth));
           drawOrnaments(now, growth, "back");
+          drawGarland(now, growth, "back");
+          drawHeroOrnaments(now, growth, "back");
           return;
         }
 
         sorted
           .filter((branch) => branch.depth >= 0)
-          .forEach((branch) => drawBranch(branch, now, growth));
+          .forEach((branch) => drawBough(branch, now, growth));
         drawOrnaments(now, growth, "front");
+        drawGarland(now, growth, "front");
+        drawHeroOrnaments(now, growth, "front");
         drawFireflies(now, growth);
       }
 
@@ -2093,8 +2543,10 @@
           return;
         }
         const layout = state.layout;
-        const spin = now * 0.00018;
-        const threadSteps = 116;
+        const spin = now * 0.00032;
+        const ringY = 0.56;
+        const ringRadius = Math.max(0.82, treeRadiusAt(ringY) * 1.3);
+        const threadSteps = 132;
 
         ctx.save();
         ctx.lineCap = "round";
@@ -2106,8 +2558,8 @@
           const y1 = 0.17 + t1 * 0.73;
           const angle0 = t0 * TAU * 2.35 + spin;
           const angle1 = t1 * TAU * 2.35 + spin;
-          const radius0 = treeRadiusAt(y0) * 0.7;
-          const radius1 = treeRadiusAt(y1) * 0.7;
+          const radius0 = treeRadiusAt(y0) * 0.78;
+          const radius1 = treeRadiusAt(y1) * 0.78;
           const z0 = Math.sin(angle0) * radius0;
           const z1 = Math.sin(angle1) * radius1;
           const thisFront = (z0 + z1) * 0.5 >= 0;
@@ -2124,13 +2576,50 @@
             y: y1,
             z: z1
           });
-          const frontAmount = clamp(0.16 + Math.max(0, (z0 + z1) * 0.5) * 0.42, 0.08, 0.46);
+          const frontAmount = clamp(0.2 + Math.max(0, (z0 + z1) * 0.5) * 0.5, 0.1, 0.58);
           ctx.beginPath();
           ctx.moveTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
           ctx.strokeStyle = `rgba(132, 238, 186, ${frontAmount})`;
-          ctx.lineWidth = frontPass ? 1.1 : 0.65;
+          ctx.lineWidth = frontPass ? 1.25 : 0.65;
           ctx.stroke();
+        }
+
+        for (let index = 1; index <= 96; index += 1) {
+          const angle0 = ((index - 1) / 96) * TAU + spin;
+          const angle1 = (index / 96) * TAU + spin;
+          const z0 = Math.sin(angle0) * ringRadius;
+          const z1 = Math.sin(angle1) * ringRadius;
+          if (((z0 + z1) * 0.5 >= 0) !== frontPass) {
+            continue;
+          }
+          const p0 = projectPoint({ x: Math.cos(angle0) * ringRadius, y: ringY, z: z0 });
+          const p1 = projectPoint({ x: Math.cos(angle1) * ringRadius, y: ringY, z: z1 });
+          const depth = clamp(((z0 + z1) * 0.5 / ringRadius + 1) / 2, 0, 1);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = `rgba(244, 214, 137, ${0.08 + depth * 0.26})`;
+          ctx.lineWidth = frontPass ? 1.35 : 0.55;
+          ctx.stroke();
+        }
+
+        const markerAngle = spin * 1.18;
+        const markerZ = Math.sin(markerAngle) * ringRadius;
+        if ((markerZ >= 0) === frontPass) {
+          const marker = projectPoint({
+            x: Math.cos(markerAngle) * ringRadius,
+            y: ringY,
+            z: markerZ
+          });
+          const markerPulse = 0.55 + 0.45 * Math.sin(now * 0.004);
+          ctx.fillStyle = `rgba(255, 232, 169, ${frontPass ? 0.8 + markerPulse * 0.18 : 0.12})`;
+          ctx.shadowColor = "rgba(255, 215, 122, 0.9)";
+          ctx.shadowBlur = frontPass ? 16 : 4;
+          ctx.beginPath();
+          ctx.arc(marker.x, marker.y, frontPass ? 2.2 + markerPulse * 1.2 : 1.2, 0, TAU);
+          ctx.fill();
+          ctx.shadowBlur = 0;
         }
         ctx.restore();
 
@@ -2142,7 +2631,6 @@
         const age = Math.max(0, now - state.currentWishStart);
         const writeProgress = easeOutCubic(clamp(age / 950, 0, 1));
         const endFade = 1 - clamp((age - WISH_INTERVAL + 520) / 420, 0, 1);
-        const orbit = Math.sin(now * 0.00034) * 0.055;
         const isClosingWish = state.currentWishIndex === wishes.length - 1;
 
         chars.forEach((character, index) => {
@@ -2150,23 +2638,21 @@
           if (t > writeProgress) {
             return;
           }
-          const y = 0.555;
-          const angle = Math.PI - t * Math.PI + orbit + state.currentWishIndex * 0.003;
-          const radius = treeRadiusAt(y) * 1.16;
-          const z = Math.sin(angle) * radius;
+          const angle = t * TAU + spin + 0.5;
+          const z = Math.sin(angle) * ringRadius;
           const thisFront = z >= 0;
           if (thisFront !== frontPass) {
             return;
           }
           const point = projectPoint({
-            x: Math.cos(angle) * radius,
-            y,
+            x: Math.cos(angle) * ringRadius,
+            y: ringY + Math.sin(angle * 2) * 0.008,
             z
           });
-          const depthFactor = (z + 1) / 2;
+          const depthFactor = clamp((z / ringRadius + 1) / 2, 0, 1);
           const revealFade = clamp((writeProgress - t) / 0.08, 0, 1);
-          const alpha = (0.48 + depthFactor * 0.48) * revealFade * endFade;
-          const size = (width < 600 ? 10.4 : 13.2) * (0.84 + depthFactor * 0.2);
+          const alpha = (0.52 + depthFactor * 0.5) * revealFade * endFade;
+          const size = (width < 600 ? 12.1 : 15.2) * (0.82 + depthFactor * 0.24);
           const fill = isClosingWish
             ? `rgba(255, 229, 158, ${alpha})`
             : `rgba(229, 255, 243, ${alpha})`;
@@ -2179,7 +2665,112 @@
           ctx.shadowColor = isClosingWish
             ? `rgba(247, 201, 103, ${alpha * 0.7})`
             : `rgba(110, 235, 173, ${alpha * 0.55})`;
-          ctx.shadowBlur = thisFront ? 8 : 4;
+          ctx.shadowBlur = thisFront ? 10 : 4;
+          ctx.fillText(character, point.x, point.y);
+          ctx.restore();
+        });
+      }
+
+      function drawWishHelix(now, growth, frontPass) {
+        if (!state.started || state.finaleShown || growth < 0.46 || !state.currentWish) {
+          return;
+        }
+        const spin = now * 0.00024;
+        const sampleCount = 156;
+        const turns = 2.48;
+        const phase = 0.76;
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.globalCompositeOperation = "screen";
+        for (let index = 1; index < sampleCount; index += 1) {
+          const t0 = (index - 1) / sampleCount;
+          const t1 = index / sampleCount;
+          const y0 = lerp(0.16, 0.86, t0);
+          const y1 = lerp(0.16, 0.86, t1);
+          const radius0 = treeRadiusAt(y0) * (1.1 + Math.sin(t0 * 9.2) * 0.025);
+          const radius1 = treeRadiusAt(y1) * (1.1 + Math.sin(t1 * 9.2) * 0.025);
+          const angle0 = t0 * TAU * turns + spin + phase;
+          const angle1 = t1 * TAU * turns + spin + phase;
+          const z0 = Math.sin(angle0) * radius0;
+          const z1 = Math.sin(angle1) * radius1;
+          const front = (z0 + z1) * 0.5 >= 0;
+          if (front !== frontPass) {
+            continue;
+          }
+          const p0 = projectPoint({ x: Math.cos(angle0) * radius0, y: y0, z: z0 });
+          const p1 = projectPoint({ x: Math.cos(angle1) * radius1, y: y1, z: z1 });
+          const depth = clamp(((z0 + z1) * 0.5 / Math.max(radius0, radius1) + 1) / 2, 0, 1);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = frontPass
+            ? `rgba(137, 244, 190, ${0.08 + depth * 0.2})`
+            : "rgba(95, 198, 146, 0.045)";
+          ctx.lineWidth = frontPass ? 1.1 : 0.55;
+          ctx.stroke();
+
+          if (index % 18 === 0) {
+            const pulse = 0.45 + 0.55 * Math.sin(now * 0.0026 + index * 0.7);
+            ctx.fillStyle = frontPass
+              ? `rgba(255, 228, 158, ${0.28 + pulse * 0.55})`
+              : "rgba(205, 235, 212, 0.08)";
+            ctx.shadowColor = "rgba(255, 218, 132, 0.72)";
+            ctx.shadowBlur = frontPass ? 7 : 2;
+            ctx.beginPath();
+            ctx.arc(p1.x, p1.y, frontPass ? 1.2 + pulse * 0.8 : 0.7, 0, TAU);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+        }
+        ctx.restore();
+
+        if (!state.currentWishVisible) {
+          return;
+        }
+
+        const chars = Array.from(state.currentWish);
+        const age = Math.max(0, now - state.currentWishStart);
+        const writeProgress = easeOutCubic(clamp(age / 1150, 0, 1));
+        const endFade = 1 - clamp((age - WISH_INTERVAL + 520) / 420, 0, 1);
+        const isClosingWish = state.currentWishIndex === wishes.length - 1;
+
+        chars.forEach((character, index) => {
+          const t = chars.length <= 1 ? 0 : index / (chars.length - 1);
+          if (t > writeProgress) {
+            return;
+          }
+          const y = lerp(0.17, 0.85, t);
+          const radius = treeRadiusAt(y) * (1.08 + Math.sin(t * 8.4) * 0.026);
+          const angle = t * TAU * turns + spin + phase;
+          const z = Math.sin(angle) * radius;
+          const front = z >= 0;
+          if (front !== frontPass) {
+            return;
+          }
+          const point = projectPoint({
+            x: Math.cos(angle) * radius,
+            y,
+            z
+          });
+          const depth = clamp((z / Math.max(radius, 0.001) + 1) / 2, 0, 1);
+          const revealFade = clamp((writeProgress - t) / 0.065, 0, 1);
+          const alpha = (0.42 + depth * 0.58) * revealFade * endFade;
+          const size = (width < 600 ? 13.6 : 17) * (0.82 + depth * 0.28);
+          const fill = isClosingWish
+            ? `rgba(255, 232, 171, ${alpha})`
+            : `rgba(229, 255, 242, ${alpha})`;
+
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          ctx.fillStyle = fill;
+          ctx.font = `600 ${size}px "Songti SC", "STSong", serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.shadowColor = isClosingWish
+            ? `rgba(247, 201, 103, ${alpha * 0.8})`
+            : `rgba(118, 244, 181, ${alpha * 0.72})`;
+          ctx.shadowBlur = frontPass ? 7 + depth * 5 : 2;
           ctx.fillText(character, point.x, point.y);
           ctx.restore();
         });
@@ -2193,7 +2784,7 @@
           ? easeOutCubic(clamp((now - state.starLitTime) / 900, 0, 1))
           : 0;
         const appear = clamp((growth - 0.72) / 0.28, 0, 1);
-        const radius = (width < 600 ? 11 : 15) * appear * (1 + litProgress * 0.34);
+        const radius = (width < 600 ? 15 : 20) * appear * (1 + litProgress * 0.26);
 
         if (radius < 0.5) {
           return;
@@ -2203,6 +2794,15 @@
         ctx.globalCompositeOperation = "screen";
         ctx.translate(x, y);
         ctx.rotate(Math.sin(now * 0.0002) * 0.05);
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 3.4);
+        halo.addColorStop(0, `rgba(255, 232, 159, ${0.2 + litProgress * 0.28 + readyPulse * 0.08})`);
+        halo.addColorStop(0.32, `rgba(244, 198, 106, ${0.08 + litProgress * 0.16})`);
+        halo.addColorStop(1, "rgba(244, 198, 106, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 3.4, 0, TAU);
+        ctx.fill();
+
         if (litProgress > 0) {
           const rayAlpha = 0.2 * litProgress;
           ctx.strokeStyle = `rgba(244, 198, 106, ${rayAlpha})`;
@@ -2217,15 +2817,20 @@
             ctx.stroke();
           }
         }
-        drawSparklePath(radius, 4);
-        const fill = state.starLit
-          ? `rgba(255, 236, 174, ${0.8 + litProgress * 0.2})`
-          : `rgba(244, 198, 106, ${0.35 + readyPulse * 0.3})`;
+        drawSparklePath(radius, 5);
+        const fill = ctx.createLinearGradient(0, -radius, 0, radius);
+        fill.addColorStop(0, state.starLit ? "rgba(255, 251, 219, 0.98)" : "rgba(255, 240, 188, 0.78)");
+        fill.addColorStop(0.48, state.starLit ? "rgba(255, 218, 128, 0.98)" : "rgba(244, 198, 106, 0.72)");
+        fill.addColorStop(1, state.starLit ? "rgba(226, 153, 54, 0.94)" : "rgba(174, 126, 51, 0.58)");
         ctx.fillStyle = fill;
         ctx.shadowColor = state.starLit ? "rgba(255, 221, 134, 0.95)" : "rgba(244, 198, 106, 0.6)";
         ctx.shadowBlur = state.starLit ? 26 + readyPulse * 12 : 10 + readyPulse * 12;
         ctx.fill();
         ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(255, 255, 239, 0.88)";
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.15, 0, TAU);
+        ctx.fill();
         ctx.restore();
       }
 
@@ -2316,10 +2921,10 @@
             ? 1
             : easeOutCubic(clamp((now - state.startTime) / 2700, 0, 1));
           drawTree(now, growth, "back");
-          drawWishSpiral(now, growth, false);
+          drawWishHelix(now, growth, false);
           drawTree(now, growth, "front");
           drawStar(now, growth);
-          drawWishSpiral(now, growth, true);
+          drawWishHelix(now, growth, true);
           drawNameConstellation(now);
           drawSparks(dt);
         }
@@ -2446,6 +3051,14 @@
         if (!document.hidden) {
           lastFrame = performance.now();
           requestAnimationFrame(render);
+          if (state.started && !state.finaleShown && !state.starLit) {
+            const remaining = state.nextWishAt - performance.now();
+            if (!state.nextWishAt || remaining <= 80) {
+              revealWish(false);
+            } else {
+              armWishTimer(remaining);
+            }
+          }
         }
       });
 
